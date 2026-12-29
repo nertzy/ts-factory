@@ -4,8 +4,8 @@ Guidance for coding agents working in this repository. Read [CONTRIBUTING.md](CO
 
 ## Layout
 
-- `src/`: TypeScript library source (`buildFactory`) and Jest specs (`*.spec.ts`).
-- `dist/`: Compiled CommonJS output and declaration files produced by `npm run build`.
+- `src/`: TypeScript library source (`buildFactory`) and `node:test` specs (`*.spec.ts`).
+- `dist/`: Generated ESM output, source maps, and declaration files (gitignored; produced by `npm run build`).
 - `.github/`: GitHub Actions workflows and Dependabot configuration.
 
 ## Commands

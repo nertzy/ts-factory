@@ -1,1 +1,1 @@
-export {buildFactory} from "./buildFactory"
+export { buildFactory } from "./buildFactory.js";
