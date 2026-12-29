@@ -6,22 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-### Added
-
-- Added GitHub Actions CI (`Node.js CI` across Node.js `22.x`, `24.x`, and `26.x`, plus `arbitre` workflow linting) and weekly grouped Dependabot updates for `npm` and `github-actions`.
-- Added contributor and repository documentation (`CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `AGENTS.md`, `.editorconfig`, and `.markdownlint-cli2.jsonc`).
+## [3.0.0] - 2026-12-30
 
 ### Changed
 
-- **Breaking:** Converted the package to ES modules (`"type": "module"` and an `exports` map in `package.json`), compiled with TypeScript `nodenext` targeting ES2022 with source maps, and enabled npm provenance in `publishConfig`.
-- Migrated the test suite to Node's built-in `node:test` runner and `node:assert/strict`, removing Jest and its transitive dependencies.
-- Stopped tracking generated `dist/` files in git; `npm run build` produces them before publishing and in CI.
-- Replaced `.npmignore` with a `files` allowlist in `package.json` so published tarballs include only `dist/`, `LICENSE`, `README.md`, and `package.json`.
-- Updated development dependencies and resolved Dependabot security alerts.
-
-### Removed
-
-- Removed the legacy Travis CI configuration and the deprecated `publish` npm script.
+- **Breaking:** Published `ts-factory` as an ES module (`"type": "module"`, `"exports"` map, `es2022` compilation target), replacing CommonJS output and legacy top-level `"main"` / `"types"` fields. CommonJS consumers on Node.js 22.12+ / 24 / 26 can still load it through native `require(esm)`.
+- Added JavaScript source maps (`dist/*.js.map`) to the published package alongside compiled ESM output and TypeScript declarations.
+- Restricted published npm package contents with a `package.json` `"files"` allowlist.
 
 ## [2.0.1] - 2020-03-22
 
