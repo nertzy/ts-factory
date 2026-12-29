@@ -3,8 +3,10 @@
     "module": "commonjs",
     "target": "es6",
     "declaration": true,
+    "rootDir": "./src",
     "outDir": "./dist",
-    "strict": true
+    "strict": true,
+    "types": ["jest"]
   },
   "include": [
     "src/**/*"
