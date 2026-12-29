@@ -3,16 +3,19 @@ A way to build factories for TypeScript objects
 
 [![Node.js CI](https://github.com/nertzy/ts-factory/actions/workflows/node.js.yml/badge.svg)](https://github.com/nertzy/ts-factory/actions/workflows/node.js.yml)
 [![npm](https://img.shields.io/npm/v/ts-factory.svg)](https://www.npmjs.com/package/ts-factory)
-[![GitHub license](https://img.shields.io/github/license/nertzy/ts-factory.svg)](https://github.com/nertzy/ts-factory/blob/master/LICENSE)
+[![GitHub license](https://img.shields.io/github/license/nertzy/ts-factory.svg)](https://github.com/nertzy/ts-factory/blob/main/LICENSE)
 
 ## Installation
-```
-$ npm install ts-factory
+
+```bash
+npm install ts-factory
 ```
 
+```bash
+yarn add ts-factory
 ```
-$ yarn add ts-factory
-```
+
+`ts-factory` v3+ is published as an ES module (`"type": "module"`, ES2022). In Node.js 22.12+ (and Node.js 24/26), CommonJS consumers can also load it via native `require(esm)`.
 
 ## buildFactory
 ```typescript
@@ -171,9 +174,9 @@ buildBlogPost();
 //     {
 //       author: {
 //         name: "Grant Hutchins",
-//         email: "granthutchins@example.com",
-//         text: "myText"
-//       }
+//         email: "granthutchins@example.com"
+//       },
+//       text: "myText"
 //     }
 //   ]
 // }
@@ -258,3 +261,11 @@ Then what's the point?
 OK, how does it help?
 
 > One example: if you add a required field to an interface that is heavily used throughout your test suite, you can just go in and add a value for this new field to its factory's default object and now all of your tests that use the factory will compile.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

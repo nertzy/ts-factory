@@ -5,6 +5,7 @@ Guidance for coding agents working in this repository. Read [CONTRIBUTING.md](CO
 ## Layout
 
 - `src/`: TypeScript library source (`buildFactory`) and `node:test` specs (`*.spec.ts`).
+- `scripts/`: Release and package-contents validation scripts (see [RELEASING.md](RELEASING.md)).
 - `dist/`: Generated ESM output, source maps, and declaration files (gitignored; produced by `npm run build`).
 - `.github/`: GitHub Actions workflows and Dependabot configuration.
 
@@ -14,6 +15,7 @@ Guidance for coding agents working in this repository. Read [CONTRIBUTING.md](CO
 npm ci
 npm run build
 npm test
+npm run pack:check
 arbitre --strict-exit
 ```
 

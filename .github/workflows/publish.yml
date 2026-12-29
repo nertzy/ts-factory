@@ -1,0 +1,105 @@
+name: Publish to npm
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+cache-mode: none
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+          registry-url: https://registry.npmjs.org
+      - uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
+        with:
+          strict-exit: true
+      - name: Require a matching version tag
+        run: node scripts/check-release-ref.ts
+      - name: Require release notes
+        run: node scripts/extract-release-notes.ts "${GITHUB_REF_NAME#v}" > /dev/null
+      - name: Require staged-publishing npm support
+        run: |
+          npm_version=$(npm --version)
+          echo "npm $npm_version"
+          node -e '
+            const [major, minor] = process.argv[1].split(".").map(Number);
+            if (major < 11 || (major === 11 && minor < 15)) {
+              throw new Error("npm " + process.argv[1] + " does not support staged publishing (requires >= 11.15.0)");
+            }
+          ' "$npm_version"
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run pack:check
+      - name: Stage package
+        id: stage
+        shell: bash
+        run: |
+          set -o pipefail
+          npm stage publish --access public --provenance 2>&1 | tee "$RUNNER_TEMP/stage-output.txt"
+          stage_id=$(sed -nE 's/.*staged with id ([^)]+)\).*/\1/p' "$RUNNER_TEMP/stage-output.txt" | awk 'NR==1{print; exit}')
+          if [ -z "$stage_id" ]; then
+            echo "::warning::Could not parse the stage id from npm stage publish output"
+          fi
+          echo "stage-id=$stage_id" >> "$GITHUB_OUTPUT"
+      - name: Announce the staged release
+        env:
+          STAGE_ID: ${{ steps.stage.outputs.stage-id }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          package=$(node -p "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8')).name")
+          {
+            echo "## :package: \`$package@$version\` is staged — not live yet"
+            echo
+            echo "A maintainer with npm 2FA must approve the stage on npmjs.com Staged Packages before anyone can install it:"
+            echo
+            echo "1. **Review** — inspect the staged version on npmjs.com (or \`npm stage view $STAGE_ID\`)."
+            echo "2. **Approve** — click **Approve** on npmjs.com Staged Packages (or \`npm stage approve $STAGE_ID\`). 2FA is required either way."
+            echo
+            echo "Stage ID: \`$STAGE_ID\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=$package@$version staged::Approve the staged release on npmjs.com (stage id $STAGE_ID) to make it installable."
+
+  release:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+      - name: Create GitHub Release from the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/extract-release-notes.ts \
+            "${GITHUB_REF_NAME#v}" > release-notes.md
+          gh release create "$GITHUB_REF_NAME" \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file release-notes.md
