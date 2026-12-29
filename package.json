@@ -9,8 +9,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "jest",
-    "build": "tsc"
+    "build": "tsc",
+    "test": "tsc -p tsconfig.test.json --noEmit && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/*.spec.ts"
   },
   "repository": {
     "type": "git",
@@ -23,15 +23,7 @@
   },
   "homepage": "https://github.com/nertzy/ts-factory#readme",
   "devDependencies": {
-    "@types/jest": "^30.0.0",
-    "jest": "^30.2.0",
-    "ts-jest": "^29.3.2",
-    "ts-node": "^10.9.2",
+    "@types/node": "^22.0.0",
     "typescript": "^6.0.3"
-  },
-  "overrides": {
-    "glob@^10.5.0": {
-      "minimatch": "^11.0.10"
-    }
   }
 }

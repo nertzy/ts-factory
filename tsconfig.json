@@ -5,8 +5,7 @@
     "declaration": true,
     "rootDir": "./src",
     "outDir": "./dist",
-    "strict": true,
-    "types": ["jest"]
+    "strict": true
   },
   "include": [
     "src/**/*"
