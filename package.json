@@ -2,15 +2,27 @@
   "name": "ts-factory",
   "version": "2.0.1",
   "description": "A way to build factories for TypeScript objects",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "files": [
     "dist",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "tsc",
-    "test": "tsc -p tsconfig.test.json --noEmit && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/*.spec.ts"
+    "test": "tsc -p tsconfig.test.json --noEmit && node --test src/*.spec.ts",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test"
   },
   "repository": {
     "type": "git",

@@ -13,8 +13,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- Switched the test suite from Jasmine to Jest and simplified the npm build scripts.
-- Updated `tsconfig.json` with explicit `rootDir` and `types` settings for TypeScript 6 compatibility.
+- **Breaking:** Converted the package to ES modules (`"type": "module"` and an `exports` map in `package.json`), compiled with TypeScript `nodenext` targeting ES2022 with source maps, and enabled npm provenance in `publishConfig`.
+- Migrated the test suite to Node's built-in `node:test` runner and `node:assert/strict`, removing Jest and its transitive dependencies.
+- Stopped tracking generated `dist/` files in git; `npm run build` produces them before publishing and in CI.
 - Replaced `.npmignore` with a `files` allowlist in `package.json` so published tarballs include only `dist/`, `LICENSE`, `README.md`, and `package.json`.
 - Updated development dependencies and resolved Dependabot security alerts.
 
