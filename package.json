@@ -20,7 +20,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "tsc -p tsconfig.test.json --noEmit && node --test src/*.spec.ts",
+    "test": "tsc -p tsconfig.test.json --noEmit && node --test src/*.spec.ts scripts/*.spec.ts",
     "pack:check": "node scripts/check-package-contents.mjs",
     "prepare": "npm run build",
     "prepublishOnly": "npm test"
