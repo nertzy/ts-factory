@@ -1,6 +1,6 @@
 # Releasing
 
-Releases use explicit versions, curated changelog entries, and immutable `v<version>` tags. Pushing a matching tag runs `.github/workflows/publish.yml`, which stages the package through npm trusted publishing using [staged publishing](https://docs.npmjs.com/staged-publishing/) and then creates a GitHub Release from the matching `CHANGELOG.md` section.
+Releases use explicit stable `v<major>.<minor>.<patch>` versions, curated changelog entries, and immutable `v<version>` tags (prerelease tags such as `v3.0.0-rc.1` are intentionally excluded from `.github/workflows/publish.yml`). Pushing a matching tag runs `.github/workflows/publish.yml`, which stages the package through npm trusted publishing using [staged publishing](https://docs.npmjs.com/staged-publishing/) and then creates a GitHub Release from the matching `CHANGELOG.md` section.
 
 The workflow uses GitHub's OIDC identity with `cache-mode: none` and does not require an npm token. Staging never goes live by itself: after the workflow succeeds, a maintainer reviews and approves the staged version on npmjs.com Staged Packages (or via `npm stage approve <stage-id>`), which requires 2FA. Note the GitHub Release is created when the stage succeeds, so it can exist briefly before npm approval.
 
